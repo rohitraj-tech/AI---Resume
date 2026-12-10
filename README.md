@@ -37,3 +37,9 @@ See [manual checks and release criteria](docs/QUALITY.md). No runtime performanc
 ## Next steps
 
 Implement secure authentication, server-side file parsing, real evaluation, retention controls and repeatable benchmarks before treating this as a production application.
+
+## Browser previews
+
+Desktop (1440 × 900) and mobile (390 × 844) screenshots were captured with Chromium in [this passing GitHub Actions run](https://github.com/rohitraj-tech/AI---Resume/actions/runs/48474666605). Download the `browser-previews` artifact from the run while it is retained (30 days). These are actual browser captures, not mockups. Screenshot generation is not a complete UI or accessibility test.
+
+For newer captures, see [Browser preview workflow](https://github.com/rohitraj-tech/AI---Resume/actions/workflows/browser-preview.yml).
