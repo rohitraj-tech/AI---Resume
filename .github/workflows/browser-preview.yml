@@ -1,0 +1,31 @@
+name: Browser preview
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser
+        run: npx --yes playwright@1.56.1 install --with-deps chromium
+      - name: Capture desktop and mobile previews
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/preview.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8000/resume-analyzer-demo.html >/dev/null && break; sleep 1; done
+          mkdir -p screenshots
+          npx --yes playwright@1.56.1 screenshot --viewport-size="1440,900" --wait-for-timeout=1200 http://127.0.0.1:8000/resume-analyzer-demo.html screenshots/desktop.png
+          npx --yes playwright@1.56.1 screenshot --viewport-size="390,844" --wait-for-timeout=1200 http://127.0.0.1:8000/resume-analyzer-demo.html screenshots/mobile.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browser-previews
+          path: screenshots/
+          retention-days: 30
